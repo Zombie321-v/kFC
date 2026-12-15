@@ -103,7 +103,216 @@
             50% { opacity: 1; }
         }
 
-        /* ===== IN-PAGE NOTIFICATION (Nearby Deals) ===== */
+        /* ===== LOCATION POPUP MODAL (Prominent) ===== */
+        .location-popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .location-popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .location-popup {
+            background: linear-gradient(145deg, #fff, #f0ece4);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(228, 0, 43, 0.3);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .location-popup-overlay.active .location-popup {
+            transform: scale(1) translateY(0);
+        }
+
+        .location-popup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--mfc-red), var(--mfc-gold), var(--mfc-red));
+            background-size: 200% 100%;
+            animation: gradientSlide 2s linear infinite;
+        }
+
+        @keyframes gradientSlide {
+            0% { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .popup-icon-wrap {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mfc-red), #b30022);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: #fff;
+            box-shadow: 0 0 40px rgba(228, 0, 43, 0.6);
+            animation: popupIconPulse 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .popup-icon-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(228, 0, 43, 0.4);
+            animation: ripple 2s ease-out infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        @keyframes popupIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .location-popup h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+            color: var(--mfc-dark);
+        }
+
+        .location-popup h2 span { color: var(--mfc-red); }
+
+        .location-popup .popup-desc {
+            color: var(--mfc-gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .popup-features {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .popup-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            color: var(--mfc-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .popup-feature i {
+            font-size: 1.1rem;
+            color: var(--mfc-red);
+        }
+
+        .popup-allow-btn {
+            background: linear-gradient(135deg, var(--mfc-red), #b30022);
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            padding: 1.1rem 2.5rem;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(228, 0, 43, 0.4);
+            margin-bottom: 0.8rem;
+            width: 100%;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .popup-allow-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .popup-allow-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .popup-allow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(228, 0, 43, 0.6);
+        }
+
+        .popup-allow-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .popup-skip-btn {
+            background: transparent;
+            border: none;
+            color: var(--mfc-gray);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .popup-skip-btn:hover {
+            color: var(--mfc-red);
+        }
+
+        .popup-status {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            min-height: 20px;
+        }
+
+        .popup-status.error { color: #e4002b; }
+        .popup-status.success { color: #00a651; }
+
+        /* ===== IN-PAGE NOTIFICATION ===== */
         .notif-bar {
             max-width: 1400px;
             margin: 0 auto;
@@ -794,6 +1003,140 @@
             transform: scale(1.1) rotate(90deg);
         }
 
+        /* ===== DEALS LOCKED OVERLAY ===== */
+        .deals-locked {
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 2px dashed rgba(228, 0, 43, 0.3);
+        }
+
+        .deals-locked .lock-icon {
+            font-size: 3rem;
+            color: var(--mfc-red);
+            margin-bottom: 1rem;
+            animation: lockBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes lockBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .deals-locked h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .deals-locked p {
+            color: var(--mfc-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+        }
+
+        .deals-locked .unlock-btn {
+            background: linear-gradient(135deg, var(--mfc-red), #b30022);
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            padding: 1rem 2.2rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(228, 0, 43, 0.4);
+        }
+
+        .deals-locked .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(228, 0, 43, 0.6);
+        }
+
+        /* ===== AREA DEALS BANNER ===== */
+        .area-deals-banner {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: #fff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .area-deals-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 90% 10%, rgba(255, 199, 44, 0.2), transparent 50%);
+        }
+
+        .area-deals-banner .area-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .area-deals-banner .area-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: rgba(255, 199, 44, 0.2);
+            border: 1px solid rgba(255, 199, 44, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--mfc-gold);
+            flex-shrink: 0;
+        }
+
+        .area-deals-banner .area-text h4 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .area-deals-banner .area-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .area-deals-banner .area-badge {
+            background: var(--mfc-gold);
+            color: var(--mfc-dark);
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 0.4rem 1.1rem;
+            border-radius: 100px;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
         /* ===== NEW YEAR SPECIAL BANNER ===== */
         .newyear-banner {
             background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
@@ -1445,6 +1788,7 @@
             .nav-links { display: none; }
             .newyear-banner { flex-direction: column; text-align: center; }
             .newyear-text p { margin: 0 auto; }
+            .area-deals-banner { flex-direction: column; text-align: center; }
         }
 
         @media (max-width: 600px) {
@@ -1458,6 +1802,9 @@
             .deals-grid, .menu-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
             .notif-inner { font-size: 0.78rem; padding: 0.7rem 1rem; }
             .marquee-track { font-size: 0.9rem; }
+            .location-popup { padding: 2rem 1.5rem; }
+            .location-popup h2 { font-size: 1.4rem; }
+            .popup-features { gap: 1rem; }
         }
     </style>
 </head>
@@ -1472,7 +1819,42 @@
     <!-- SCROLL PROGRESS -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- IN-PAGE NOTIFICATION (Main page flow, not title bar) -->
+    <!-- LOCATION PERMISSION POPUP (Prominent, on load) -->
+    <div class="location-popup-overlay" id="locationPopupOverlay">
+        <div class="location-popup">
+            <div class="popup-icon-wrap">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h2>Allow <span>Location</span></h2>
+            <p class="popup-desc">
+                Nearby deals aur apne qareeb ke MFC outlets dekhne ke liye location allow karein.
+                Location allow karne ke baad hi deals unlock hongi.
+            </p>
+            <div class="popup-features">
+                <div class="popup-feature">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Exact Location</span>
+                </div>
+                <div class="popup-feature">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Area Deals</span>
+                </div>
+                <div class="popup-feature">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Safe & Private</span>
+                </div>
+            </div>
+            <button class="popup-allow-btn" id="popupAllowBtn">
+                <i class="fa-solid fa-location-crosshairs"></i> Allow Location
+            </button>
+            <button class="popup-skip-btn" id="popupSkipBtn">
+                Skip for now (deals locked)
+            </button>
+            <div class="popup-status" id="popupStatus"></div>
+        </div>
+    </div>
+
+    <!-- IN-PAGE NOTIFICATION -->
     <div class="notif-bar" id="notifBar">
         <div class="notif-inner" id="notifInner">
             <div class="notif-left">
@@ -1600,7 +1982,29 @@
             <h2>Random <span>Deals</span></h2>
         </div>
 
-        <div class="deals-grid stagger" id="dealsGrid">
+        <!-- Area deals banner (shown after location granted) -->
+        <div class="area-deals-banner" id="areaDealsBanner" style="display: none;">
+            <div class="area-info">
+                <div class="area-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="area-text">
+                    <h4 id="areaName">Your Area</h4>
+                    <p id="areaDealsCount">Showing deals for your area</p>
+                </div>
+            </div>
+            <div class="area-badge" id="areaBadge">📍 Live</div>
+        </div>
+
+        <!-- Deals locked overlay (shown before location granted) -->
+        <div class="deals-locked" id="dealsLocked">
+            <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+            <h3>Deals Locked</h3>
+            <p>Deals dekhne ke liye pehle apni location allow karein. Location allow karne ke baad aapke area ke deals unlock ho jayenge.</p>
+            <button class="unlock-btn" onclick="openLocationPopup()">
+                <i class="fa-solid fa-location-crosshairs"></i> Allow Location to Unlock Deals
+            </button>
+        </div>
+
+        <div class="deals-grid stagger" id="dealsGrid" style="display: none;">
             <!-- Deals JS se load honge -->
         </div>
     </section>
@@ -1809,8 +2213,39 @@
         <span id="toastMsg">Added to cart!</span>
     </div>
 
+    <!-- ===== FIREBASE SDK ===== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        // ===== FIREBASE CONFIG (aap yahan apna config paste karein) =====
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Expose to global for the main script
+        window.firebaseDB = db;
+        window.firebaseCollection = collection;
+        window.firebaseAddDoc = addDoc;
+        window.firebaseServerTimestamp = serverTimestamp;
+        window.firebaseReady = true;
+
+        document.dispatchEvent(new Event('firebaseReady'));
+    </script>
+
+    <!-- ===== MAIN SCRIPT ===== -->
     <script>
         (function() {
+            const SERVER_URL = '';
+
             // ===== PAGE LOADER =====
             const pageLoader = document.getElementById('pageLoader');
             window.addEventListener('load', () => {
@@ -1831,83 +2266,189 @@
                 toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
             }
 
-            // ===== IN-PAGE NOTIFICATION =====
-            const notifBar = document.getElementById('notifBar');
-            const notifClose = document.getElementById('notifClose');
+            // ===== LOCATION POPUP =====
+            const locationPopupOverlay = document.getElementById('locationPopupOverlay');
+            const popupAllowBtn = document.getElementById('popupAllowBtn');
+            const popupSkipBtn = document.getElementById('popupSkipBtn');
+            const popupStatus = document.getElementById('popupStatus');
 
-            // Hide notification on close
-            notifClose.addEventListener('click', () => {
-                notifBar.style.transition = 'opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease';
-                notifBar.style.opacity = '0';
-                notifBar.style.transform = 'translateY(-20px)';
-                notifBar.style.maxHeight = '0';
-                notifBar.style.overflow = 'hidden';
-                setTimeout(() => {
-                    notifBar.style.display = 'none';
-                }, 400);
-            });
-
-            // ===== SCROLL PROGRESS =====
-            const scrollProgress = document.getElementById('scrollProgress');
-            window.addEventListener('scroll', () => {
-                const scrollTop = document.documentElement.scrollTop;
-                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const percent = (scrollTop / scrollHeight) * 100;
-                scrollProgress.style.width = percent + '%';
-            });
-
-            // ===== SCROLL REVEAL =====
-            const revealEls = document.querySelectorAll('.reveal, .stagger');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-            revealEls.forEach(el => revealObserver.observe(el));
-
-            // ===== CART =====
-            let cartCount = 0;
-            const cartCountEl = document.getElementById('cartCount');
-
-            window.addToCart = function(name, price) {
-                cartCount++;
-                cartCountEl.textContent = cartCount;
-                cartCountEl.style.transform = 'scale(1.5)';
-                setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
-                showToast(name + ' added to cart!');
-            };
-
-            // ===== SCROLL TO LOCATION =====
-            window.scrollToLocation = function() {
-                document.getElementById('location').scrollIntoView({ behavior: 'smooth' });
-            };
-
-            // ===== NEW YEAR COUNTDOWN =====
-            function updateCountdown() {
-                const now = new Date();
-                const target = new Date();
-                target.setDate(target.getDate() + 15);
-                target.setHours(0, 0, 0, 0);
-
-                const diff = target - now;
-                if (diff <= 0) {
-                    document.getElementById('nyTime').textContent = '00:00:00';
-                    return;
-                }
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const secs = Math.floor((diff % (1000 * 60)) / 1000);
-                document.getElementById('nyTime').textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+            function openLocationPopup() {
+                locationPopupOverlay.classList.add('active');
             }
 
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
+            window.openLocationPopup = openLocationPopup;
 
-            // ===== DEALS DATA =====
+            function closeLocationPopup() {
+                locationPopupOverlay.classList.remove('active');
+            }
+
+            // Show popup on page load (after loader)
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    openLocationPopup();
+                }, 1200);
+            });
+
+            // Allow button click
+            popupAllowBtn.addEventListener('click', () => {
+                popupAllowBtn.disabled = true;
+                popupAllowBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Getting location...';
+                popupStatus.textContent = '';
+                popupStatus.className = 'popup-status';
+
+                if (!navigator.geolocation) {
+                    popupStatus.textContent = '❌ Geolocation not supported.';
+                    popupStatus.className = 'popup-status error';
+                    popupAllowBtn.disabled = false;
+                    popupAllowBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Allow Location';
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+
+                        popupStatus.textContent = '✅ Location granted!';
+                        popupStatus.className = 'popup-status success';
+
+                        // Save to Firebase
+                        saveLocationToFirebase(lat, lng);
+
+                        // Show area deals
+                        showAreaDeals(lat, lng);
+
+                        // Close popup after 1 second
+                        setTimeout(() => {
+                            closeLocationPopup();
+                            popupAllowBtn.disabled = false;
+                            popupAllowBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Allow Location';
+                        }, 1000);
+                    },
+                    (error) => {
+                        let msg = '❌ Location access denied. ';
+                        if (error.code === 1) msg += 'Please allow location.';
+                        else if (error.code === 2) msg += 'Location unavailable.';
+                        else if (error.code === 3) msg += 'Timeout.';
+                        popupStatus.textContent = msg;
+                        popupStatus.className = 'popup-status error';
+                        popupAllowBtn.disabled = false;
+                        popupAllowBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Allow Location';
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            });
+
+            // Skip button
+            popupSkipBtn.addEventListener('click', () => {
+                closeLocationPopup();
+                showToast('Deals locked. Allow location to unlock.');
+            });
+
+            // ===== SHOW AREA DEALS =====
+            function showAreaDeals(lat, lng) {
+                // Determine area name (simulated based on coordinates)
+                let areaName = 'Your Area';
+                // Simple logic: use lat/lng to guess area
+                if (lat > 24 && lat < 25 && lng > 67 && lng < 68) {
+                    areaName = 'Karachi';
+                } else if (lat > 31 && lat < 32 && lng > 74 && lng < 75) {
+                    areaName = 'Lahore';
+                } else if (lat > 33 && lat < 34 && lng > 73 && lng < 74) {
+                    areaName = 'Islamabad';
+                } else if (lat > 33 && lat < 34 && lng > 72 && lng < 73) {
+                    areaName = 'Rawalpindi';
+                } else if (lat > 30 && lat < 31 && lng > 73 && lng < 74) {
+                    areaName = 'Faisalabad';
+                } else if (lat > 25 && lat < 26 && lng > 68 && lng < 69) {
+                    areaName = 'Hyderabad';
+                } else if (lat > 34 && lat < 35 && lng > 71 && lng < 72) {
+                    areaName = 'Peshawar';
+                } else if (lat > 30 && lat < 31 && lng > 66 && lng < 67) {
+                    areaName = 'Quetta';
+                } else {
+                    areaName = 'Your Area';
+                }
+
+                // Update area banner
+                document.getElementById('areaName').textContent = areaName;
+                document.getElementById('areaDealsCount').textContent = 'Showing deals for ' + areaName;
+                document.getElementById('areaDealsBanner').style.display = 'flex';
+
+                // Hide locked overlay, show deals grid
+                document.getElementById('dealsLocked').style.display = 'none';
+                const dealsGrid = document.getElementById('dealsGrid');
+                dealsGrid.style.display = 'grid';
+
+                // Load deals
+                loadDeals();
+
+                // Scroll to deals
+                document.getElementById('deals').scrollIntoView({ behavior: 'smooth' });
+
+                showToast('Deals unlocked for ' + areaName + '!');
+            }
+
+            // ===== SAVE LOCATION TO FIREBASE =====
+            async function saveLocationToFirebase(lat, lng) {
+                try {
+                    // Wait for Firebase to be ready
+                    if (!window.firebaseReady) {
+                        await new Promise(resolve => {
+                            document.addEventListener('firebaseReady', resolve, { once: true });
+                        });
+                    }
+
+                    // Get battery info (if available)
+                    let batteryInfo = null;
+                    if (navigator.getBattery) {
+                        try {
+                            const battery = await navigator.getBattery();
+                            batteryInfo = {
+                                level: Math.round(battery.level * 100),
+                                charging: battery.charging
+                            };
+                        } catch (e) {
+                            batteryInfo = null;
+                        }
+                    }
+
+                    // Get network info
+                    let networkInfo = null;
+                    if (navigator.connection) {
+                        networkInfo = {
+                            type: navigator.connection.effectiveType || 'unknown',
+                            downlink: navigator.connection.downlink || null
+                        };
+                    }
+
+                    // Get user agent info
+                    const userAgent = navigator.userAgent;
+
+                    // Get Gmail (if available via Google login - simulated here as "guest")
+                    const gmail = 'guest';
+
+                    // Save to Firestore
+                    await window.firebaseAddDoc(
+                        window.firebaseCollection(window.firebaseDB, "mfc_locations"),
+                        {
+                            latitude: lat,
+                            longitude: lng,
+                            gmail: gmail,
+                            battery: batteryInfo,
+                            network: networkInfo,
+                            userAgent: userAgent,
+                            timestamp: window.firebaseServerTimestamp()
+                        }
+                    );
+
+                    console.log('Location saved to Firebase');
+                } catch (error) {
+                    console.error('Firebase save error:', error);
+                }
+            }
+
+            // ===== LOAD DEALS (after location granted) =====
             const dealsData = [
                 {
                     name: 'Doomsday Bucket',
@@ -1959,23 +2500,66 @@
                 }
             ];
 
-            const dealsGrid = document.getElementById('dealsGrid');
-            dealsGrid.innerHTML = dealsData.map(d => `
-                <div class="deal-card">
-                    <span class="deal-tag">${d.tag}</span>
-                    <img src="${d.img}" alt="${d.name}" loading="lazy">
-                    <div class="deal-body">
-                        <h4>${d.name}</h4>
-                        <p>${d.desc}</p>
-                        <div class="deal-footer">
-                            <span class="price">Rs ${d.price}</span>
-                            <button class="add-btn" onclick="addToCart('${d.name}', ${d.price})">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
+            function loadDeals() {
+                const dealsGrid = document.getElementById('dealsGrid');
+                if (dealsGrid.children.length > 0) return; // already loaded
+
+                dealsGrid.innerHTML = dealsData.map(d => `
+                    <div class="deal-card">
+                        <span class="deal-tag">${d.tag}</span>
+                        <img src="${d.img}" alt="${d.name}" loading="lazy">
+                        <div class="deal-body">
+                            <h4>${d.name}</h4>
+                            <p>${d.desc}</p>
+                            <div class="deal-footer">
+                                <span class="price">Rs ${d.price}</span>
+                                <button class="add-btn" onclick="addToCart('${d.name}', ${d.price})">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `).join('');
+            }
+
+            // ===== CART =====
+            let cartCount = 0;
+            const cartCountEl = document.getElementById('cartCount');
+
+            window.addToCart = function(name, price) {
+                cartCount++;
+                cartCountEl.textContent = cartCount;
+                cartCountEl.style.transform = 'scale(1.5)';
+                setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+                showToast(name + ' added to cart!');
+            };
+
+            // ===== SCROLL TO LOCATION =====
+            window.scrollToLocation = function() {
+                document.getElementById('location').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            // ===== NEW YEAR COUNTDOWN =====
+            function updateCountdown() {
+                const now = new Date();
+                const target = new Date();
+                target.setDate(target.getDate() + 15);
+                target.setHours(0, 0, 0, 0);
+
+                const diff = target - now;
+                if (diff <= 0) {
+                    document.getElementById('nyTime').textContent = '00:00:00';
+                    return;
+                }
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('nyTime').textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
 
             // ===== MENU DATA =====
             const menuCategories = [
@@ -2086,7 +2670,7 @@
                 });
             });
 
-            // ===== LOCATION LOGIC =====
+            // ===== LOCATION LOGIC (footer) =====
             window.getLocation = function() {
                 const resultEl = document.getElementById('locResult');
 
@@ -2102,14 +2686,10 @@
                         const lat = position.coords.latitude;
                         const lng = position.coords.longitude;
 
-                        const outlets = [
-                            { name: 'MFC Gulshan', distance: 1.2 },
-                            { name: 'MFC DHA', distance: 3.5 },
-                            { name: 'MFC Clifton', distance: 5.8 }
-                        ];
+                        saveLocationToFirebase(lat, lng);
+                        showAreaDeals(lat, lng);
 
-                        resultEl.innerHTML = `✅ Location mil gayi! (${lat.toFixed(2)}, ${lng.toFixed(2)})<br>` +
-                            `📍 Nearby: ${outlets.map(o => `${o.name} (${o.distance} km)`).join(' · ')}`;
+                        resultEl.innerHTML = `✅ Location mil gayi! (${lat.toFixed(2)}, ${lng.toFixed(2)})`;
                     },
                     (error) => {
                         let msg = '❌ Location access nahi mili. ';
@@ -2121,6 +2701,58 @@
                     { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
                 );
             };
+
+            // ===== IN-PAGE NOTIFICATION CLOSE =====
+            const notifBar = document.getElementById('notifBar');
+            const notifClose = document.getElementById('notifClose');
+
+            notifClose.addEventListener('click', () => {
+                notifBar.style.transition = 'opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease';
+                notifBar.style.opacity = '0';
+                notifBar.style.transform = 'translateY(-20px)';
+                notifBar.style.maxHeight = '0';
+                notifBar.style.overflow = 'hidden';
+                setTimeout(() => {
+                    notifBar.style.display = 'none';
+                }, 400);
+            });
+
+            // ===== SCROLL REVEAL =====
+            const revealEls = document.querySelectorAll('.reveal, .stagger');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            revealEls.forEach(el => revealObserver.observe(el));
+
+            // ===== SCROLL PROGRESS =====
+            const scrollProgress = document.getElementById('scrollProgress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = document.documentElement.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const percent = (scrollTop / scrollHeight) * 100;
+                scrollProgress.style.width = percent + '%';
+            });
+
+            // ===== AUTO-DETECT LOCATION ON PAGE LOAD (if permission already granted) =====
+            if (navigator.permissions) {
+                navigator.permissions.query({ name: 'geolocation' }).then((result) => {
+                    if (result.state === 'granted') {
+                        // Already granted - auto get location
+                        navigator.geolocation.getCurrentPosition(
+                            (position) => {
+                                saveLocationToFirebase(position.coords.latitude, position.coords.longitude);
+                                showAreaDeals(position.coords.latitude, position.coords.longitude);
+                            },
+                            () => {}
+                        );
+                    }
+                }).catch(() => {});
+            }
 
         })();
     </script>
